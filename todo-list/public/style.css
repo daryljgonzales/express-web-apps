@@ -1,0 +1,142 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+  background-color: rgb(25, 25, 25);
+}
+
+header {
+  position:fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding-top: 20px;
+  padding-bottom: 8px;
+  background-color: black;
+}  
+
+nav {
+  padding: 0px 50px;
+  margin: 0 auto;
+}
+
+a:visited {
+  color: white;
+}
+
+a {
+  text-decoration: none;
+  color:white;
+}
+
+.links {
+  border: none;
+  border-radius: 5px;
+  padding: 5px 8px;
+  background-color: rgb(85, 85, 85);
+  color:white;
+  font-size: 14px;
+}
+
+.links:hover {
+  background-color: rgb(128, 127, 127);
+}
+
+main {
+  padding: 120px 42px;
+  margin: 0 auto;
+}
+
+.task-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background-color: rgb(85, 85, 85);
+  border: none;
+  border-radius: 5px;
+  padding: 8px 20px;
+  margin-bottom: 5px;
+  margin-left: 0px;
+}
+
+.task-container:hover {
+  background-color: rgb(128, 127, 127);
+}
+
+.task-id-name-container {
+  display: flex;
+  flex-direction: row;
+  column-gap: 20px;
+}
+
+.task-link {
+  border: none;
+  border-radius: 5px;
+  padding: 5px 8px;
+  background-color: rgb(20, 20, 20);
+  color:white;
+  font-size: 14px;
+}
+
+.task-link:hover {
+  background-color: rgb(41, 41, 41);
+}
+
+.completed{
+  text-decoration: line-through;
+}
+
+footer {
+  position:fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding-bottom: 40px;
+  padding-top: 5px;
+  background-color: rgb(0, 0, 0);
+}
+
+.add-task-container {
+  padding: 0px 50px;
+  margin: 0 auto;
+}
+
+.add-task-form {
+  width:100%;
+  display:flex;
+  align-items: center;
+  justify-content: space-evenly;
+  background-color: rgb(20, 20, 20);
+  border:none;
+  border-radius: 5px;
+  padding: 0px 10px;
+}
+
+.task-input {
+  outline: none;
+  height: 40px;
+  flex: 1;
+  background-color: rgb(20, 20, 20);
+  border:none;
+  border-radius: 5px;
+  padding: 0px 10px;
+  margin:5px;
+  caret-color: white;
+  color: white;
+  font-size: 16px;
+}
+
+.task-input:focus {
+  outline: none;
+  background-color: rgb(85, 85, 85);
+  color: white;
+}
+
+.task-input:hover {
+  outline: none;
+  background-color: rgb(85, 85, 85);
+}

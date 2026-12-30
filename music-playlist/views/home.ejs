@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1><a href="/" class="title">My Music</a></h1>
+    <h2><a href="/playlist" class="playlist-link">Playlist</a></h2>
+    <h2>Songs</h2>
+    <% for (let i = 0; i < songs.length; i++) { %>
+      <div class="song-container">
+        <img src="<%= songs[i].artistImage %>" alt=""/>
+        <div class="song-info-container">
+          <p>Song: <%= songs[i].title %></p>
+          <p>Artist: <%= songs[i].artist%></p>
+          <div class="song-links-container">
+            <a href="/add/<%= i %>">Add To Playlist</a>
+            <span class = "song-links-divider">|</span>
+            <a href="/find/<%= songs[i].artist %>">More Songs By This Artist</a>
+          </div>
+        </div>
+      </div>
+    <% } %>
+  </main>
+</body>
+</html>

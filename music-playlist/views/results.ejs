@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Search Results</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1><a href="/" class="title">My Music</a></h1>
+    <h2>Songs by <%= artistSearched %></h2>
+    <% if (musicSearched.length === 0) { %>
+      <p>No results found. Try another artist.</p>
+    <% } else { %>
+      <% for (let i = 0; i < musicSearched.length; i++) { %>
+        <div class="song-container">
+          <img src="<%= musicSearched[i].artistImage %>" alt=""/>
+          <div class="song-info-container search-result-link">
+            <p>Song: <%= musicSearched[i].title %></p>
+            <p>Artist: <%= musicSearched[i].artist%></p>
+            <a href="/add/<%= musicIndex[i] %>" >Add To Playlist</a>
+          </div>
+        </div>
+      <% } %>
+    <% } %>
+  </main>
+</body>
+</html>

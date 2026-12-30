@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Playlist</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <h1><a href="/" class="title">My Music</a></h1>
+    <h2>Playlist</h2>
+    <% if (playlist.length === 0) { %>
+      <p>Empty. <a href="/">Go to the homepage</a> to add songs to your playlist now!</p>
+    <% } else { %>
+      <% for (let i = 0; i < playlist.length; i++) { %>
+        <div class="song-container">
+          <img src="<%= playlist[i].artistImage %>" alt=""/>
+          <div class="song-info-container">
+            <p>Song: <%= playlist[i].title %></p>
+            <p>Artist: <%= playlist[i].artist%></p>
+            <div class="song-links-container">
+              <a href="/remove/<%= i %>">Remove from Playlist</a>
+              <span class = "song-links-divider">|</span>
+              <a href="/find/<%= playlist[i].artist %>">More Songs By This Artist</a>
+          </div>
+          </div>
+        </div>
+      <% } %>
+    <% } %>
+  </main>
+</body>
+</html>

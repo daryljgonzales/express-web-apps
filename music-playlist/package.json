@@ -1,0 +1,19 @@
+{
+  "name": "music-playlist",
+  "version": "1.0.0",
+  "description": "Browse songs, search by artist and build a playlist",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ejs": "^5.0.1",
+    "express": "^5.2.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

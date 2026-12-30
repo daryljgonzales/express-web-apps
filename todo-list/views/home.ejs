@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <h1><a href="/">Todo List</a></h1>
+      <div class="links-container">
+        <a href="/" class="links">All Tasks</a>
+        <a href="/completed-tasks" class="links">Completed Tasks</a>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <% if (incTaskList.length === 0 && comTaskList.length === 0) { %>
+      <% if (numTasks === 0) { %>
+        <p>You currently have no tasks. Add one below!</p>
+      <% } else { %>
+        <p>Finish some tasks to show up here!</p>
+      <% } %>
+    <% } else { %>
+      <% for (let incTask of incTaskList) { %>
+        <div class="task-container">
+          <div class="task-id-name-container">
+            <p>ID: <%= incTask.id %></p>
+            <p><%= incTask.name %></p>
+          </div>
+          <form method="POST" action="/update-task/<%= incTask.id %>">
+            <input type="checkbox" name="cbIsCompleted"/>
+            <button class="task-link">Update</button>
+          </form>
+        </div>
+      <% } %>
+      <% for (let comTask of comTaskList) { %>
+        <div class="task-container completed">
+          <div class="task-id-name-container">
+            <p>ID: <%= comTask.id %></p>
+            <p><%= comTask.name %></p>
+          </div>
+          <form method="POST" action="/update-task/<%= comTask.id %>">
+            <input type="checkbox" name="cbIsCompleted" checked/>
+            <button class="task-link">Update</button>
+          </form>
+        </div>
+      <% } %>
+    <% } %>
+  </main>
+  <footer>
+    <div class="add-task-container">
+      <form method="POST" action="/add-task" class="add-task-form">
+        <label>Task Name: </label>
+        <input type="text" name="tbTaskName" class="task-input" placeholder="Add a task" required/>
+        <button class="links">Add Task</button>
+      </form>
+    </div>
+  </footer>
+</body>
+</html>
